@@ -1,0 +1,308 @@
+{
+  "genere_le": "2026-12-31T00:46:28.199427+00:00",
+  "equity_usdt": 500.0,
+  "risque_pct": 1.0,
+  "gates": {
+    "min_trades": 20,
+    "min_pf": 1.15,
+    "min_expectancy": 0.0,
+    "max_dd": 25.0
+  },
+  "signaux": [],
+  "details": [
+    {
+      "symbole": "BTC",
+      "style": "scalping",
+      "tf": "15m",
+      "provider": "kraken",
+      "backtest": {
+        "trades": 46,
+        "win_rate": 26.09,
+        "pf": 0.52,
+        "expectancy": -19.63,
+        "sharpe": -13.746,
+        "dd": -12.88,
+        "return_pct": -8.81,
+        "oos_pf": 0.37,
+        "oos_return": -3.0
+      },
+      "signal": null,
+      "raisons": [
+        "PF 0.52 < 1.15",
+        "espérance -19.63 <= 0",
+        "hors échantillon PF 0.37 < 1.00"
+      ]
+    },
+    {
+      "symbole": "BTC",
+      "style": "day trading",
+      "tf": "1h",
+      "provider": "kraken",
+      "backtest": {
+        "trades": 39,
+        "win_rate": 41.03,
+        "pf": 0.888,
+        "expectancy": -3.44,
+        "sharpe": -0.778,
+        "dd": -4.11,
+        "return_pct": -1.08,
+        "oos_pf": 0.41,
+        "oos_return": -1.37
+      },
+      "signal": null,
+      "raisons": [
+        "PF 0.89 < 1.15",
+        "espérance -3.44 <= 0",
+        "hors échantillon PF 0.41 < 1.00"
+      ]
+    },
+    {
+      "symbole": "BTC",
+      "style": "swing",
+      "tf": "1d",
+      "provider": "kraken",
+      "backtest": {
+        "trades": 38,
+        "win_rate": 42.11,
+        "pf": 1.347,
+        "expectancy": 9.52,
+        "sharpe": 0.539,
+        "dd": -3.49,
+        "return_pct": 3.62,
+        "oos_pf": 1.82,
+        "oos_return": 2.51
+      },
+      "signal": null,
+      "raisons": [
+        "aucun signal sur la dernière bougie close"
+      ]
+    },
+    {
+      "symbole": "ETH",
+      "style": "scalping",
+      "tf": "15m",
+      "provider": "kraken",
+      "backtest": {
+        "trades": 39,
+        "win_rate": 25.64,
+        "pf": 0.44,
+        "expectancy": -21.38,
+        "sharpe": -14.391,
+        "dd": -10.14,
+        "return_pct": -8.41,
+        "oos_pf": 0.48,
+        "oos_return": -2.15
+      },
+      "signal": null,
+      "raisons": [
+        "PF 0.44 < 1.15",
+        "espérance -21.38 <= 0",
+        "hors échantillon PF 0.48 < 1.00"
+      ]
+    },
+    {
+      "symbole": "ETH",
+      "style": "day trading",
+      "tf": "1h",
+      "provider": "kraken",
+      "backtest": {
+        "trades": 43,
+        "win_rate": 32.56,
+        "pf": 0.847,
+        "expectancy": -5.54,
+        "sharpe": -1.8,
+        "dd": -4.75,
+        "return_pct": -2.38,
+        "oos_pf": 0.4,
+        "oos_return": -3.18
+      },
+      "signal": null,
+      "raisons": [
+        "PF 0.85 < 1.15",
+        "espérance -5.54 <= 0",
+        "hors échantillon PF 0.40 < 1.00"
+      ]
+    },
+    {
+      "symbole": "ETH",
+      "style": "swing",
+      "tf": "1d",
+      "provider": "kraken",
+      "backtest": {
+        "trades": 38,
+        "win_rate": 39.47,
+        "pf": 1.323,
+        "expectancy": 8.86,
+        "sharpe": 0.48,
+        "dd": -4.06,
+        "return_pct": 3.37,
+        "oos_pf": 1.71,
+        "oos_return": 1.38
+      },
+      "signal": null,
+      "raisons": [
+        "aucun signal sur la dernière bougie close"
+      ]
+    },
+    {
+      "symbole": "SOL",
+      "style": "scalping",
+      "tf": "15m",
+      "provider": "kraken",
+      "backtest": {
+        "trades": 38,
+        "win_rate": 26.32,
+        "pf": 0.493,
+        "expectancy": -19.87,
+        "sharpe": -12.913,
+        "dd": -11.88,
+        "return_pct": -7.59,
+        "oos_pf": 0.56,
+        "oos_return": -1.58
+      },
+      "signal": null,
+      "raisons": [
+        "PF 0.49 < 1.15",
+        "espérance -19.87 <= 0",
+        "hors échantillon PF 0.56 < 1.00"
+      ]
+    },
+    {
+      "symbole": "SOL",
+      "style": "day trading",
+      "tf": "1h",
+      "provider": "kraken",
+      "backtest": {
+        "trades": 39,
+        "win_rate": 33.33,
+        "pf": 0.842,
+        "expectancy": -5.02,
+        "sharpe": -1.524,
+        "dd": -5.5,
+        "return_pct": -1.96,
+        "oos_pf": 0.23,
+        "oos_return": -4.16
+      },
+      "signal": null,
+      "raisons": [
+        "PF 0.84 < 1.15",
+        "espérance -5.02 <= 0",
+        "hors échantillon PF 0.23 < 1.00"
+      ]
+    },
+    {
+      "symbole": "SOL",
+      "style": "swing",
+      "tf": "1d",
+      "provider": "kraken",
+      "backtest": {
+        "trades": 36,
+        "win_rate": 38.89,
+        "pf": 1.295,
+        "expectancy": 6.39,
+        "sharpe": 0.358,
+        "dd": -3.65,
+        "return_pct": 2.3,
+        "oos_pf": 3.63,
+        "oos_return": 3.42
+      },
+      "signal": null,
+      "raisons": [
+        "aucun signal sur la dernière bougie close"
+      ]
+    },
+    {
+      "symbole": "EURUSD",
+      "style": "day trading",
+      "tf": "1h",
+      "provider": "yahoo",
+      "backtest": {
+        "trades": 130,
+        "win_rate": 11.54,
+        "pf": 0.048,
+        "expectancy": -20.88,
+        "sharpe": -20.455,
+        "dd": -27.15,
+        "return_pct": -27.15,
+        "oos_pf": 0.03,
+        "oos_return": -9.63
+      },
+      "signal": null,
+      "raisons": [
+        "PF 0.05 < 1.15",
+        "espérance -20.88 <= 0",
+        "DD -27.15% > 25.0%",
+        "hors échantillon PF 0.03 < 1.00"
+      ]
+    },
+    {
+      "symbole": "EURUSD",
+      "style": "swing",
+      "tf": "1d",
+      "provider": "yahoo",
+      "backtest": {
+        "trades": 57,
+        "win_rate": 35.09,
+        "pf": 0.473,
+        "expectancy": -13.73,
+        "sharpe": -0.601,
+        "dd": -10.78,
+        "return_pct": -7.13,
+        "oos_pf": 1.36,
+        "oos_return": 1.69
+      },
+      "signal": null,
+      "raisons": [
+        "PF 0.47 < 1.15",
+        "espérance -13.73 <= 0"
+      ]
+    },
+    {
+      "symbole": "NAS100",
+      "style": "day trading",
+      "tf": "1h",
+      "provider": "yahoo",
+      "backtest": {
+        "trades": 124,
+        "win_rate": 26.61,
+        "pf": 0.455,
+        "expectancy": -20.51,
+        "sharpe": -6.259,
+        "dd": -25.57,
+        "return_pct": -25.57,
+        "oos_pf": 0.51,
+        "oos_return": -7.16
+      },
+      "signal": null,
+      "raisons": [
+        "PF 0.46 < 1.15",
+        "espérance -20.51 <= 0",
+        "DD -25.57% > 25.0%",
+        "hors échantillon PF 0.51 < 1.00"
+      ]
+    },
+    {
+      "symbole": "NAS100",
+      "style": "swing",
+      "tf": "1d",
+      "provider": "yahoo",
+      "backtest": {
+        "trades": 94,
+        "win_rate": 38.3,
+        "pf": 0.79,
+        "expectancy": -6.18,
+        "sharpe": -0.308,
+        "dd": -9.32,
+        "return_pct": -5.9,
+        "oos_pf": 0.81,
+        "oos_return": -1.75
+      },
+      "signal": null,
+      "raisons": [
+        "PF 0.79 < 1.15",
+        "espérance -6.18 <= 0",
+        "hors échantillon PF 0.81 < 1.00"
+      ]
+    }
+  ]
+}

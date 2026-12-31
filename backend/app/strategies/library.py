@@ -235,9 +235,54 @@ class VWAPReversion(Strategy):
         return pd.Series(values, index=df.index, dtype=int)
 
 
+class TrendBreakout(Strategy):
+    """Méthode reprise du pack trader-skill : cassure confirmée par la clôture.
+
+    Long : la clôture dépasse le plus haut des N bougies précédentes, le prix
+    est au-dessus de l'EMA lente, et le volume (si disponible) est au-dessus
+    de sa moyenne. Short : symétrique. Sortie : clôture de l'autre côté de
+    l'EMA rapide.
+    """
+    meta = StrategyMeta(
+        key="trend_breakout",
+        name="Trend Breakout (clôture confirmée)",
+        family="breakout",
+        description="Cassure du canal de N bougies confirmée en clôture, filtre EMA lente, sortie sur EMA rapide.",
+        default_params={"lookback": 20, "ema_fast": 9, "ema_slow": 50, "vol_mult": 0.0},
+        param_grid={"lookback": [10, 20, 40], "ema_slow": [50, 100]},
+    )
+
+    def generate_signals(self, df: pd.DataFrame) -> pd.Series:
+        lb = int(self.params["lookback"])
+        ema_fast = f.ema(df["close"], int(self.params["ema_fast"]))
+        ema_slow = f.ema(df["close"], int(self.params["ema_slow"]))
+        upper = df["high"].rolling(lb, min_periods=lb).max().shift(1)
+        lower = df["low"].rolling(lb, min_periods=lb).min().shift(1)
+        vol_mult = float(self.params.get("vol_mult", 0.0))
+        vol_ok = pd.Series(True, index=df.index)
+        if vol_mult > 0 and df["volume"].sum() > 0:
+            vol_ma = df["volume"].rolling(lb, min_periods=lb).mean()
+            vol_ok = df["volume"] >= vol_ma * vol_mult
+        pos, values = 0, []
+        for price, up, lo, ef, es, vok in zip(df["close"], upper, lower, ema_fast, ema_slow, vol_ok):
+            if pd.isna(up) or pd.isna(es):
+                values.append(0)
+                continue
+            if pos == 0 and price > up and price > es and vok:
+                pos = 1
+            elif pos == 0 and price < lo and price < es and vok:
+                pos = -1
+            elif pos == 1 and price < ef:
+                pos = 0
+            elif pos == -1 and price > ef:
+                pos = 0
+            values.append(pos)
+        return pd.Series(values, index=df.index, dtype=int)
+
+
 STRATEGY_CLASSES = [
     EMACross, RSIReversal, MACDMomentum, BollingerReversion,
-    DonchianBreakout, ATRBreakout, MeanReversionZ, VWAPReversion,
+    DonchianBreakout, ATRBreakout, MeanReversionZ, VWAPReversion, TrendBreakout,
 ]
 
 REGISTRY = {cls.meta.key: cls for cls in STRATEGY_CLASSES}
